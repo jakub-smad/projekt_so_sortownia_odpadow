@@ -2,6 +2,7 @@
 
 #include <errno.h>
 #include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -138,6 +139,61 @@ int simulation_config_parse_args(SimulationConfig *config, int argc, char *argv[
         }
 
         assign_option(config, config_options[option_index].option, value);
+    }
+
+    return 0;
+}
+
+int simulation_config_validate(const SimulationConfig *config)
+{
+    if (config->garbage_truck_count == 0) {
+        fprintf(stderr, "Liczba śmieciarek musi wynosić co najmniej 1.\n");
+        return -1;
+    }
+
+    if (config->garbage_truck_max_mass == 0
+        || config->garbage_truck_max_volume == 0) {
+        fprintf(stderr, "Limity masy i objętości śmieciarki muszą być dodatnie.\n");
+        return -1;
+    }
+
+    if (config->main_belt_max_volume < 6
+        || config->main_belt_max_mass < 6) {
+        fprintf(stderr, "Limity Taśmy 1 muszą wynosić co najmniej 6.\n");
+        return -1;
+    }
+
+    if ((uint64_t)config->main_belt_max_volume * 6
+        <= config->main_belt_max_mass) {
+        fprintf(stderr, "Pojemność Taśmy 1 musi spełniać warunek K * 6 > M.\n");
+        return -1;
+    }
+
+    if (config->hazardous_truck_max_volume < 6
+        || config->hazardous_truck_max_mass < 6) {
+        fprintf(stderr, "Limity ciężarówki P4 muszą wynosić co najmniej 6.\n");
+        return -1;
+    }
+
+    if ((uint64_t)config->hazardous_truck_max_volume * 6
+        <= config->hazardous_truck_max_mass) {
+        fprintf(stderr, "Limity ciężarówki P4 muszą spełniać warunek V * 6 > W.\n");
+        return -1;
+    }
+
+    if (config->work_start_hour == 0 || config->work_start_hour > 23) {
+        fprintf(stderr, "Godzina rozpoczęcia pracy musi należeć do zakresu 1-23.\n");
+        return -1;
+    }
+
+    if (config->work_end_hour == 0 || config->work_end_hour > 24) {
+        fprintf(stderr, "Godzina zakończenia pracy musi należeć do zakresu 1-24.\n");
+        return -1;
+    }
+
+    if (config->work_end_hour <= config->work_start_hour) {
+        fprintf(stderr, "Godzina zakończenia pracy musi być późniejsza niż rozpoczęcia.\n");
+        return -1;
     }
 
     return 0;

@@ -36,6 +36,10 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    if (simulation_config_validate(&config) != 0) {
+        return EXIT_FAILURE;
+    }
+
     printf("Konfiguracja: smieciarki=%u, limit smieciarki=%u/%u "
            "(masa/objetosc), tasma=%u/%u (objetosc/masa), "
            "ciezarowka P4=%u/%u (objetosc/masa), czas=%02u:00-%02u:00\n",
