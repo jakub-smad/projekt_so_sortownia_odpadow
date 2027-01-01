@@ -14,5 +14,6 @@ typedef struct {
 } SimulationConfig;
 
 SimulationConfig simulation_config_defaults(void);
+int simulation_config_parse_args(SimulationConfig *config, int argc, char *argv[]);
 
 #endif

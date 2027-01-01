@@ -2,12 +2,13 @@ CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
 TARGET = build/dyspozytor
 SOURCES = src/main.c src/waste.c src/config.c
+HEADERS = src/waste.h src/config.h
 
 .PHONY: all clean
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCES)
+$(TARGET): $(SOURCES) $(HEADERS)
 	mkdir -p build
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
 
