@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
 TARGET = build/dyspozytor
-SOURCES = src/main.c src/waste.c
+SOURCES = src/main.c src/waste.c src/config.c
 
 .PHONY: all clean
 
