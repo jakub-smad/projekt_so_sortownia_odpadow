@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "config.h"
+#include "clock.h"
 #include "logger.h"
 
 static void print_usage(const char *program_name, FILE *stream)
@@ -26,6 +27,8 @@ static void print_usage(const char *program_name, FILE *stream)
 int main(int argc, char *argv[])
 {
     SimulationConfig config = simulation_config_defaults();
+    SimulationClock clock;
+    uint64_t elapsed_minutes;
 
     if (argc == 2 && strcmp(argv[1], "--help") == 0) {
         print_usage(argv[0], stdout);
@@ -41,7 +44,13 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    if (log_message(0,
+    if (simulation_clock_start(&clock, config.work_start_hour,
+                               config.work_end_hour) != 0
+        || simulation_clock_elapsed_minutes(&clock, &elapsed_minutes) != 0) {
+        return EXIT_FAILURE;
+    }
+
+    if (log_message(elapsed_minutes,
                     "Konfiguracja: smieciarki=%u, limit smieciarki=%u/%u "
                     "(masa/objetosc), tasma=%u/%u (objetosc/masa), "
                     "ciezarowka P4=%u/%u (objetosc/masa), "
