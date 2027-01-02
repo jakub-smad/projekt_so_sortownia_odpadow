@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "config.h"
+#include "logger.h"
 
 static void print_usage(const char *program_name, FILE *stream)
 {
@@ -40,17 +41,22 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    printf("Konfiguracja: smieciarki=%u, limit smieciarki=%u/%u "
-           "(masa/objetosc), tasma=%u/%u (objetosc/masa), "
-           "ciezarowka P4=%u/%u (objetosc/masa), czas=%02u:00-%02u:00\n",
-           config.garbage_truck_count,
-           config.garbage_truck_max_mass,
-           config.garbage_truck_max_volume,
-           config.main_belt_max_volume,
-           config.main_belt_max_mass,
-           config.hazardous_truck_max_volume,
-           config.hazardous_truck_max_mass,
-           config.work_start_hour,
-           config.work_end_hour);
+    if (log_message(0,
+                    "Konfiguracja: smieciarki=%u, limit smieciarki=%u/%u "
+                    "(masa/objetosc), tasma=%u/%u (objetosc/masa), "
+                    "ciezarowka P4=%u/%u (objetosc/masa), "
+                    "czas=%02u:00-%02u:00",
+                    config.garbage_truck_count,
+                    config.garbage_truck_max_mass,
+                    config.garbage_truck_max_volume,
+                    config.main_belt_max_volume,
+                    config.main_belt_max_mass,
+                    config.hazardous_truck_max_volume,
+                    config.hazardous_truck_max_mass,
+                    config.work_start_hour,
+                    config.work_end_hour) != 0) {
+        return EXIT_FAILURE;
+    }
+
     return 0;
 }
